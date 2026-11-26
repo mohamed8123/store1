@@ -1,0 +1,124 @@
+/* ==========================================================================
+   WAFRA (وَفْرة) — Design Tokens & Theme System
+   Supports: Light/Dark Mode, RTL/LTR logical scaling, Dynamic Font Sizing
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-ar: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-en: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-family: var(--font-ar);
+
+  /* Font Scale Multiplier (controlled by A- / A+ accessibility controls) */
+  --font-scale: 1;
+
+  /* Light Mode Palette — Fresh Market Emerald + Cedar Ink + Harvest Amber */
+  --bg-canvas: #F7F8F6;
+  --bg-surface: #FFFFFF;
+  --bg-tinted: #ECEFE9;
+  --bg-elevated: #FFFFFF;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+
+  --text-primary: #14221C;
+  --text-secondary: #485850;
+  --text-muted: #6C7C74;
+  --text-inverse: #FFFFFF;
+
+  --brand-primary: #165B45;
+  --brand-primary-hover: #0F4635;
+  --brand-soft: #E3F1EB;
+  --brand-soft-text: #124A38;
+
+  --accent-amber: #C96A1B;
+  --accent-amber-soft: #FDF0E4;
+  --accent-tech: #1D4ED8;
+  --accent-tech-soft: #EBF1FE;
+  --accent-home: #7C5230;
+  --accent-home-soft: #F5ECE4;
+
+  --danger: #C53030;
+  --danger-soft: #FDECEC;
+  --success: #157F4C;
+  --success-soft: #E4F5EC;
+
+  --border-subtle: #DCE2DC;
+  --border-strong: #BFC9C0;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(20, 34, 28, 0.05);
+  --shadow-sm: 0 3px 10px rgba(20, 34, 28, 0.06);
+  --shadow-md: 0 10px 28px rgba(20, 34, 28, 0.08);
+  --shadow-lg: 0 20px 48px rgba(20, 34, 28, 0.14);
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Spacing & Layout */
+  --container-max: 1320px;
+  --header-height: 76px;
+  --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html[dir="ltr"] {
+  --font-family: var(--font-en);
+}
+
+html[data-theme="dark"] {
+  --bg-canvas: #0E1512;
+  --bg-surface: #16201C;
+  --bg-tinted: #1D2924;
+  --bg-elevated: #1E2C26;
+  --bg-glass: rgba(22, 32, 28, 0.88);
+
+  --text-primary: #EEF2EF;
+  --text-secondary: #B4C2BA;
+  --text-muted: #84968D;
+  --text-inverse: #0E1512;
+
+  --brand-primary: #34A87F;
+  --brand-primary-hover: #42BC90;
+  --brand-soft: rgba(52, 168, 127, 0.16);
+  --brand-soft-text: #74DFB8;
+
+  --accent-amber: #F08C3A;
+  --accent-amber-soft: rgba(240, 140, 58, 0.16);
+  --accent-tech: #60A5FA;
+  --accent-tech-soft: rgba(96, 165, 250, 0.16);
+  --accent-home: #D4A373;
+  --accent-home-soft: rgba(212, 163, 115, 0.15);
+
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --success: #4ADE80;
+  --success-soft: rgba(74, 222, 128, 0.15);
+
+  --border-subtle: #273630;
+  --border-strong: #394D45;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.5);
+}
+
+/* Base Font Sizing driven by --font-scale */
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
